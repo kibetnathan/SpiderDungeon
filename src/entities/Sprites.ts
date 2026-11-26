@@ -5,6 +5,7 @@ export type Hitbox = {
   right: number;
 };
 
+// Base world sprite (drawn in world transform; positions are world coords).
 export class Sprite {
   height: number;
   width: number;
@@ -60,4 +61,15 @@ export class Sprite {
       right: this.right,
     };
   }
+}
+
+// Layer A: world sprites that move with background/camera (static NPCs, foreground decor).
+export class WorldSprite extends Sprite {}
+
+// Layer B: player sprite (camera follows its center so it appears centered).
+export class PlayerSprite extends Sprite {}
+
+// Layer C: moving world sprites (enemies/throwables/moving NPCs). Default: drawn above player; default: collide/interact with player (implement per-entity).
+export class WorldMovingSprite extends WorldSprite {
+  update(_dt?: number): void {}
 }
