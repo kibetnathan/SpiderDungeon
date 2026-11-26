@@ -1,5 +1,6 @@
 // Imports
 import { collisions } from "../assets/public/collisions.ts";
+import { Sprite, type Hitbox } from "./entities/Sprites.ts";
 // DOM & Context init
 
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;
@@ -14,12 +15,6 @@ const offset: { x: number; y: number } = {
 };
 
 // types
-type Hitbox = {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
 
 // Helper Functions
 
@@ -230,63 +225,7 @@ class InputController {
     return !!this.keys[key.toLowerCase()];
   }
 }
-// Player Class
-class Sprite {
-  height: number;
-  width: number;
-  image_src: string;
-  sprite: HTMLImageElement;
-  xpos: number;
-  ypos: number;
-  speed: number;
-  right: number;
-  bottom: number;
-  frames: number;
-  hitbox: Hitbox;
-  // image takes in the image path
-  public constructor(
-    height: number,
-    width: number,
-    image_src: string,
-    xpos: number,
-    ypos: number,
-    frames: number,
-  ) {
-    this.height = height;
-    this.width = width;
-    this.image_src = image_src;
-    this.sprite = new Image();
-    this.sprite.src = image_src;
-    this.xpos = xpos;
-    this.ypos = ypos;
-    this.speed = 3;
-    this.right = this.xpos + this.width;
-    this.bottom = this.ypos + this.height;
-    this.frames = frames;
-    this.hitbox = { top: 0, bottom: 0, left: 0, right: 0 };
-    this.sprite.onload = () => {
-      this.hitbox = {
-        top: this.ypos,
-        bottom: this.bottom,
-        left: this.xpos,
-        right: this.right,
-      };
-    };
-  }
-  move(dx: number, dy: number) {
-    // move the sprite by incrementing the xpos/ypos by the params passed then redrawing the sprite
-    this.xpos = this.xpos + dx;
-    this.ypos = this.ypos + dy;
-    this.right = this.xpos + this.width;
-    this.bottom = this.ypos + this.height;
-    this.hitbox = {
-      top: this.ypos,
-      bottom: this.bottom,
-      left: this.xpos,
-      right: this.right,
-    };
-  }
-}
+ // (Sprite moved to src/entities/Sprites.ts)
 // Map Class
 class map {
   private xpos: number;
