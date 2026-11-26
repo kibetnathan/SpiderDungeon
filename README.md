@@ -1,25 +1,39 @@
-# To Do list
+# SpiderDungeon
 
-- [x] Get assets
-  - Map
-  - Characters
-  - Enemies
-  - Weapons
-  - Boss
-  - GUI
-- [x] Export Map
-- [x] Scaffold source code structure
-- [x] Install dependencies
-- [x] Render map
-- [x] Create Player
-- [x] Create Classes for sprites and players
-- [x] Input detection
-- [x] Implement player movement
-- [x] Implement npc movement
-- [ ] Implement wall collisions
-- [ ] Create Dummies
-- [ ] Implement shooting
-- [ ] Create Custom Enemy Assets
-- [ ] Implement Bows
-- [ ] Implement power ups
-- [ ]
+Small browser game built with Vite + TypeScript (canvas).
+
+## Requirements
+
+- Node.js (repo uses npm)
+
+## Setup
+
+```bash
+npm install
+```
+
+## Run (development)
+
+```bash
+npm run dev
+```
+
+## Build / type-check
+
+```bash
+npm run build
+```
+
+Runs `tsc && vite build` (TypeScript errors fail the build). There is no separate lint/test/format script in `package.json`.
+
+## Preview production build
+
+```bash
+npm run preview
+```
+
+## Notes
+
+- Entry: `index.html` loads `src/main.ts` (`<canvas>`).
+- Current gameplay/runtime logic lives in `src/main.ts` (see `AGENTS.md`).
+- Project TODOs: see `TODO.md`.

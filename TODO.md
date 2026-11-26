@@ -1,0 +1,25 @@
+# To Do list
+
+- [x] Get assets
+  - Map
+  - Characters
+  - Enemies
+  - Weapons
+  - Boss
+  - GUI
+- [x] Export Map
+- [x] Scaffold source code structure
+- [x] Install dependencies
+- [x] Render map
+- [x] Create Player
+- [x] Create Classes for sprites and players
+- [x] Input detection
+- [x] Implement player movement
+- [x] Implement npc movement
+- [ ] Implement wall collisions
+- [ ] Create Dummies
+- [ ] Implement shooting
+- [ ] Create Custom Enemy Assets
+- [ ] Implement Bows
+- [ ] Implement power ups
+- [ ] (Add next tasks here)
